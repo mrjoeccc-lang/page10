@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>사람들이 나를 몰래 질투하는 이유 테스트</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<!-- Icon CDN -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        background: #ffe6ef;
+        font-family: 'Gowun Dodum', sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 40px 0;
+    }
+    .loader {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: #ffd4e8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        z-index: 9999;
+    }
+    .loader i {
+        font-size: 60px;
+        color: #ff3e85;
+        animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+        0% { transform: scale(1);} 
+        50% { transform: scale(1.2);} 
+        100% { transform: scale(1);} 
+    }
+
+    .container {
+        width: 90%;
+        max-width: 420px;
+        background: #ffffff;
+        padding: 28px;
+        border-radius: 18px;
+        box-shadow: 0 6px 20px rgba(255, 138, 170, 0.3);
+        text-align: center;
+        display: none;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .bg-heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #ff8fb7;
+        opacity: 0.4;
+        bottom: -20px;
+        border-radius: 50%;
+        animation: floatUp 6s infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1);}
+        100% { transform: translateY(-600px) scale(0.2); opacity: 0;}
+    }
+
+    h1 {
+        font-size: 26px;
+        color: #ff3e85;
+        margin-bottom: 10px;
+    }
+
+    .visitor-count {
+        margin-top: 6px;
+        color: #ff6ba3;
+        font-size: 14px;
+    }
+
+    .question {
+        margin-top: 25px;
+        color: #ff6ba3;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .option {
+        background: #ffe3ee;
+        padding: 14px;
+        margin-top: 14px;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-size: 17px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .option:hover {
+        background: #ffbcd7;
+        transform: scale(1.02);
+    }
+
+    .result {
+        display: none;
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    .result-icon {
+        font-size: 50px;
+        color: #ff3e85;
+        margin-bottom: 10px;
+    }
+
+    .character-img {
+        width: 180px;
+        margin: 10px auto;
+        display: block;
+    }
+
+    .restart {
+        margin-top: 20px;
+        padding: 12px 20px;
+        background: #ff3e85;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 17px;
+    }
+
+    .share-box {
+        margin-top: 15px;
+    }
+    .share-btn {
+        margin: 5px;
+        background: #ff8fb7;
+        padding: 10px 15px;
+        border-radius: 10px;
+        color: white;
+        cursor: pointer;
+        display: inline-block;
+    }
+
+    .ad-section {
+        margin-top: 18px;
+        text-align: center;
+    }
+
+    .ad-note {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #777;
+    }
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+    <i class="ri-heart-pulse-fill"></i>
+    <p>로딩중...</p>
+</div>
+
+<div class="container" id="mainBox">
+
+    <div class="bg-heart" style="left:10%; animation-delay:0s;"></div>
+    <div class="bg-heart" style="left:50%; animation-delay:1s;"></div>
+    <div class="bg-heart" style="left:80%; animation-delay:2s;"></div>
+
+    <h1><i class="ri-empathize-fill"></i> 사람들이 나를 몰래 질투하는 이유 테스트</h1>
+    <p style="color:#ff8eb4;">사람들이 은근히 나에게 경쟁심을 가지는 숨겨진 이유는?</p>
+
+    <div class="visitor-count" id="visitorCount">총 방문자: 로딩중...</div>
+
+    <div id="quiz"></div>
+
+    <div class="result" id="result">
+        <i class="result-icon ri-sparkling-fill"></i>
+        <img id="charImg" class="character-img" src="" alt="캐릭터 이미지" />
+        <h2 id="resultTitle"></h2>
+        <p id="resultDesc"></p>
+
+        <div class="share-box">
+            <div class="share-btn" onclick="copyLink()">링크 복사</div>
+        </div>
+
+        <button class="restart" onclick="location.reload()">다시 테스트</button>
+    </div>
+
+    <div class="ad-section" id="adSection" aria-hidden="false">
+        <iframe class="coupang-iframe" src="https://coupa.ng/ckRD48" width="120" height="240" frameborder="0" scrolling="no"></iframe>
+        <div class="ad-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받을 수 있습니다.</div>
+    </div>
+
+</div>
+
+<script>
+setTimeout(() => {
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("mainBox").style.display = "block";
+}, 800);
+
+(function(){
+    try {
+        let v = localStorage.getItem("love_fail_visit");
+        if(!v) v = 0;
+        v = parseInt(v) + 1;
+        localStorage.setItem("love_fail_visit", v);
+        document.getElementById("visitorCount").innerText = `총 방문자: ${v}명`;
+    } catch(e) {
+        document.getElementById("visitorCount").innerText = "총 방문자: -";
+    }
+})();
+
+const questions = [
+    {
+        q:"1. 사람들이 너를 볼 때 ‘부담스럽다’고 느끼는 이유는?",
+        options:[
+            {text:"나도 모르게 존재감이 강하다는 말을 들음", type:"A"},
+            {text:"겸손한 편인데도 사람들이 나를 경쟁 상대로 삼음", type:"B"}
+        ]
+    },
+    {
+        q:"2. 주변에서 너를 볼 때 더 자주 나오는 반응은?",
+        options:[
+            {text:"뭔가 여유 있어 보인다는 말", type:"D"},
+            {text:"뭘 해도 잘해 보인다는 말", type:"A"}
+        ]
+    },
+    {
+        q:"3. SNS에 사진이나 일상을 올리면?",
+        options:[
+            {text:"은근히 견제하는 듯한 댓글을 받음", type:"B"},
+            {text:"티는 안 내지만 사람들이 챙겨보고 있다는 느낌", type:"D"}
+        ]
+    },
+    {
+        q:"4. 누군가 너에게 불편함을 느끼는 이유는?",
+        options:[
+            {text:"자신감 있어 보이지만 사실은 조용한 편임", type:"B"},
+            {text:"무심한데 뭔가 매력적으로 보인다는 말", type:"D"}
+        ]
+    },
+    {
+        q:"5. 사람들의 ‘은근한 질투’를 느끼는 순간은?",
+        options:[
+            {text:"내가 아무 말 안 해도 기죽는 느낌을 받을 때", type:"A"},
+            {text:"사람들이 나를 따라 하려는 순간이 종종 보일 때", type:"B"}
+        ]
+    }
+];
+
+const results = {
+    A:{
+        title:"✨ 압도적 존재감형",
+        desc:"너는 말이나 행동을 크게 하지 않아도 분위기를 압도하는 매력이 있어. 사람들은 그걸 질투함.",
+        img:"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u2728.png"
+    },
+    B:{
+        title:"🔥 은근한 능력자형",
+        desc:"차분한데 뭘 해도 결과물이 좋은 스타일. 사람들이 자연스럽게 비교하고 질투함.",
+        img:"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u1f525.png"
+    },
+    C:{
+        title:"⭐ 과몰입 인기형 (이 템플릿에서 사용되지 않음)",
+        desc:"대중의 관심을 받는 에너지 타입. 잘 보이고 싶어 하는 사람들에게 질투 대상이 되기도.",
+        img:"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u2b50.png"
+    },
+    D:{
+        title:"❄️ 무심한 매력형",
+        desc:"티 안 내도 매력이 튀어나오는 사람. 조용한데 묘하게 끌려서 질투 받기 쉬운 스타일.",
+        img:"https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u2744.png"
+    }
+};
+
+let score={A:0,B:0,C:0,D:0};
+let qIndex=0;
+
+function renderQuiz(){
+    if(qIndex>=questions.length) return showResult();
+
+    const q = questions[qIndex];
+    let html = `<div class='question'><i class='ri-heart-line'></i> ${q.q}</div>`;
+
+    q.options.forEach(opt=>{
+        html += `<div class='option' onclick="selectOption('${opt.type}')">${opt.text}</div>`;
+    });
+
+    document.getElementById("quiz").innerHTML = html;
+}
+
+function selectOption(type){
+    if(score[type]!==undefined) score[type]++;
+    qIndex++;
+    renderQuiz();
+}
+
+function showResult(){
+    document.getElementById("quiz").style.display = "none";
+
+    let topType = Object.keys(score).reduce((a,b)=> score[a]>=score[b]?a:b);
+
+    document.getElementById("resultTitle").innerText = results[topType].title;
+    document.getElementById("resultDesc").innerText = results[topType].desc;
+    document.getElementById("charImg").src = results[topType].img;
+
+    document.getElementById("result").style.display = "block";
+}
+
+function copyLink(){
+    navigator.clipboard.writeText(location.href)
+        .then(()=> alert("링크 복사 완료!"))
+        .catch(()=> alert("복사 실패"));
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>
